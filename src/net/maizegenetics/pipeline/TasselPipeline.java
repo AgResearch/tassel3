@@ -1230,7 +1230,7 @@ public class TasselPipeline implements PluginListener {
                         throw new IllegalArgumentException("TasselPipeline: parseArgs: this plugin is not self-described: " + current);
                     } catch (Exception e) {
                         ExceptionUtils.logExceptionCauses(e, myLogger, Level.ERROR);
-                        throw new IllegalArgumentException("TasselPipeline: parseArgs: Unknown parameter: " + current);
+                        throw new RuntimeException("TasselPipeline: " + String.join(" ", args) + " failed", e);
                     }
 
                 }
