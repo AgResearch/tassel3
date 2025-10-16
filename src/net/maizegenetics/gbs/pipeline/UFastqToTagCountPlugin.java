@@ -97,6 +97,9 @@ public class UFastqToTagCountPlugin extends AbstractPlugin {
 				directoryName = new File (pdf, UCreatWorkingDirPlugin.childDir[0]).toString();
 				outputDir = new File (pdf, UCreatWorkingDirPlugin.childDir[2]).toString();
 				File[] potenKey = new File (pdf, UCreatWorkingDirPlugin.childDir[1]).listFiles();
+				if (potenKey == null) {
+				  throw new IllegalStateException(this.getClass().getSimpleName() + " failed to list files in " + pdf.getPath() + "/" + UCreatWorkingDirPlugin.childDir[1]);
+				}
 				for (int i = 0; i < potenKey.length; i++) {
 					if (potenKey[i].getName().startsWith(".")) continue;
 					keyfile = potenKey[i].getAbsolutePath();
